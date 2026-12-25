@@ -1,0 +1,43 @@
+services:
+  patient-service:
+    image: ${REGISTRY:?Set registry}/pulsehealth-patient-service:${TAG:?Set commit SHA}
+    environment:
+      INTERNAL_KEY: ${INTERNAL_KEY:?Run setup first}
+    volumes: [ "patient-data:/app/data" ]
+    restart: unless-stopped
+  telemetry-service:
+    image: ${REGISTRY:?Set registry}/pulsehealth-telemetry-service:${TAG:?Set commit SHA}
+    environment:
+      INTERNAL_KEY: ${INTERNAL_KEY:?Run setup first}
+    volumes: [ "telemetry-data:/app/data" ]
+    restart: unless-stopped
+  alert-service:
+    image: ${REGISTRY:?Set registry}/pulsehealth-alert-service:${TAG:?Set commit SHA}
+    environment:
+      INTERNAL_KEY: ${INTERNAL_KEY:?Run setup first}
+    volumes: [ "alert-data:/app/data" ]
+    restart: unless-stopped
+  history-service:
+    image: ${REGISTRY:?Set registry}/pulsehealth-history-service:${TAG:?Set commit SHA}
+    environment:
+      INTERNAL_KEY: ${INTERNAL_KEY:?Run setup first}
+    volumes: [ "history-data:/app/data" ]
+    restart: unless-stopped
+  notification-service:
+    image: ${REGISTRY:?Set registry}/pulsehealth-notification-service:${TAG:?Set commit SHA}
+    environment:
+      INTERNAL_KEY: ${INTERNAL_KEY:?Run setup first}
+    volumes: [ "notification-data:/app/data" ]
+    restart: unless-stopped
+  gateway:
+    image: ${REGISTRY:?Set registry}/pulsehealth-gateway:${TAG:?Set commit SHA}
+    environment:
+      INTERNAL_KEY: ${INTERNAL_KEY:?Run setup first}
+    ports: [ "127.0.0.1:8080:8080" ]
+    depends_on: [patient-service, telemetry-service, alert-service, history-service, notification-service]
+volumes:
+  patient-data:
+  telemetry-data:
+  alert-data:
+  history-data:
+  notification-data:

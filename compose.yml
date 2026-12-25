@@ -1,0 +1,43 @@
+services:
+  patient-service:
+    build: ./patient-service
+    environment:
+      INTERNAL_KEY: ${INTERNAL_KEY:?Run setup first}
+    volumes: [ "patient-data:/app/data" ]
+    restart: unless-stopped
+  telemetry-service:
+    build: ./telemetry-service
+    environment:
+      INTERNAL_KEY: ${INTERNAL_KEY:?Run setup first}
+    volumes: [ "telemetry-data:/app/data" ]
+    restart: unless-stopped
+  alert-service:
+    build: ./alert-service
+    environment:
+      INTERNAL_KEY: ${INTERNAL_KEY:?Run setup first}
+    volumes: [ "alert-data:/app/data" ]
+    restart: unless-stopped
+  history-service:
+    build: ./history-service
+    environment:
+      INTERNAL_KEY: ${INTERNAL_KEY:?Run setup first}
+    volumes: [ "history-data:/app/data" ]
+    restart: unless-stopped
+  notification-service:
+    build: ./notification-service
+    environment:
+      INTERNAL_KEY: ${INTERNAL_KEY:?Run setup first}
+    volumes: [ "notification-data:/app/data" ]
+    restart: unless-stopped
+  gateway:
+    build: ./gateway
+    environment:
+      INTERNAL_KEY: ${INTERNAL_KEY:?Run setup first}
+    ports: [ "127.0.0.1:8080:8080" ]
+    depends_on: [patient-service, telemetry-service, alert-service, history-service, notification-service]
+volumes:
+  patient-data:
+  telemetry-data:
+  alert-data:
+  history-data:
+  notification-data:

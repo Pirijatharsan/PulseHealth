@@ -1,0 +1,13 @@
+server {
+listen 8080;
+root /usr/share/nginx/html;
+location / { try_files $uri /index.html; }
+location = /api/history/events { return 403; }
+location = /api/alerts/events { return 403; }
+location = /api/notifications/events { return 403; }
+location /api/patients { proxy_pass http://patient-service:8081; proxy_set_header X-Internal-Key "${INTERNAL_KEY}"; }
+location /api/telemetry { proxy_pass http://telemetry-service:8082; proxy_set_header X-Internal-Key "${INTERNAL_KEY}"; }
+location /api/alerts { limit_except GET { deny all; } proxy_pass http://alert-service:8083; proxy_set_header X-Internal-Key "${INTERNAL_KEY}"; }
+location /api/history { limit_except GET { deny all; } proxy_pass http://history-service:8084; proxy_set_header X-Internal-Key "${INTERNAL_KEY}"; }
+location /api/notifications { limit_except GET { deny all; } proxy_pass http://notification-service:8085; proxy_set_header X-Internal-Key "${INTERNAL_KEY}"; }
+}

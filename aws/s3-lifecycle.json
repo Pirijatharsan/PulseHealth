@@ -1,0 +1,1 @@
+{"Rules":[{"ID":"ArchiveSyntheticHistory","Status":"Enabled","Filter":{"Prefix":"history/"},"Transitions":[{"Days":30,"StorageClass":"GLACIER"}],"Expiration":{"Days":2557}}]}
